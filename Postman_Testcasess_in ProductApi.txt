@@ -1,0 +1,336 @@
+Product API – Postman Test Report
+
+Test Case 1 – GET All Products
+
+HTTP Method: GET
+
+URL: http://localhost:5000/api/products
+
+Input:
+
+No Body
+Authorization: Bearer admin-token
+
+Expected Status Code: 200 OK
+
+Output:
+
+  {
+        "id": 1,
+        "name": "Laptop",
+        "category": "Electronics",
+        "price": 55000,
+        "sku": "LAP001"
+    },
+    {
+        "id": 2,
+        "name": "Dress",
+        "category": "Clouth",
+        "price": 55000,
+        "sku": "clo001"
+    },
+    {
+        "id": 3,
+        "name": "Mboile",
+        "category": "Electronics",
+        "price": 55000,
+        "sku": "lap001"
+    },
+    {
+        "id": 4,
+        "name": "watch",
+        "category": "Electronics",
+        "price": 55000,
+        "sku": "watc001"
+    },
+    {
+        "id": 5,
+        "name": "keybord",
+        "category": "Electronics",
+        "price": 55000,
+        "sku": "key001"
+    }
+]
+
+---------------------------------------------
+
+Test Case 2 – POST Create Product
+
+HTTP Method: POST
+
+URL: http://localhost:5000/api/products
+
+Input:
+
+{
+  "name": "Laptop",
+  "category": "Electronics",
+  "price": 55000,
+  "sku": "LAP001"
+}
+
+Status Code: 201 Created
+
+Output:
+
+{
+  "id": 1,
+  "name": "Laptop",
+  "category": "Electronics",
+  "price": 55000,
+  "sku": "LAP001"
+}
+
+----------------------------------------------------
+
+Test Case 3 – PUT Update Product
+
+HTTP Method: PUT
+
+URL: http://localhost:5000/api/products/1
+
+Input:
+
+{
+  "name": "HP Laptop",
+  "category": "Electronics",
+  "price": 60000,
+  "sku": "hp001"
+}
+
+Status Code: 200 OK
+
+Output:
+
+{
+    "id": 3,
+    "name": "HP Laptop",
+    "category": "Electronics",
+    "price": 60000,
+    "sku": "hp001"
+}
+-----------------------------------------------------
+
+Test Case 4 – PATCH Update Product
+
+HTTP Method: PATCH
+
+URL: http://localhost:5000/api/products/1
+
+Input:
+
+{
+      "price": 7000
+  
+}
+
+Status Code: 200 OK
+
+Output:
+
+{
+    "id": 2,
+    "name": "Dress",
+    "category": "Clouth",
+    "price": 7000,
+    "sku": "clo001"
+}
+
+----------------------------------------------------
+Test Case 5 – DELETE Product
+
+HTTP Method: DELETE
+
+URL: http://localhost:5000/api/products/1
+
+Input:
+
+No Body
+Authorization: Bearer-> admin-token
+
+Status Code: 204 No Content
+
+Output:
+
+----------------------------------------------------
+
+Test Case 6 – 400 Bad Request
+
+HTTP Method: POST
+
+URL: http://localhost:5000/api/products
+
+Input:
+
+{
+  "name": "Laptop",
+  "category": "Electronics",
+  "price": -500,
+  "sku": "LAP002"
+}
+
+Status Code: 400 Bad Request
+
+Output:
+{
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "One or more validation errors occurred.",
+    "status": 400,
+    "errors": {
+        "Price": [
+            "The field Price must be between 0.01 and 10000000."
+        ]
+    },
+    "traceId": "00-964023d07eca3e954634d31041031e82-d4d7b2365f8ca9b5-00"
+}
+
+----------------------------------------------------
+Test Case 7 – 401 Unauthorized
+
+HTTP Method: GET
+
+URL: http://localhost:5000/api/products
+
+Input:
+
+Authorization: No Auth
+
+Status Code: 401 Unauthorized
+
+Output:
+
+{
+    "statusCode": 401,
+    "message": "Authorization token is required.",
+    "timestamp": "2026-12-23T04:55:30.8874722Z"
+}
+
+-----------------------------------------------------
+
+Test Case 8 – 403 Forbidden
+
+HTTP Method: DELETE
+
+URL: http://localhost:5000/api/products/1
+
+Input:
+
+Authorization Bearer: user-token
+
+Status Code: 403 Forbidden
+
+Output:
+
+{
+    "statusCode": 403,
+    "message": "You do not have permission.",
+    "timestamp": "2026-12-23T05:03:28.072091Z"
+}
+
+---------------------------------------------------
+Test Case 9 – 404 Not Found
+
+HTTP Method: GET
+
+URL: http://localhost:5000/api/products/999
+
+Input:
+
+No Body
+Authorization: Bearer admin-token
+
+Status Code: 404 Not Found
+
+Output:
+{
+    "statusCode": 404,
+    "message": "Product not found.",
+    "timestamp": "2026-12-23T04:56:45.0051845Z"
+}
+
+-----------------------------------------------------
+Test Case 10 – 409 Conflict
+
+HTTP Method: POST
+
+URL: http://localhost:5000/api/products
+
+Input:
+
+{
+  "name": "Another Laptop",
+  "category": "Electronics",
+  "price": 70000,
+  "sku": "LAP001"
+}
+
+Status Code: 409 Conflict
+
+Output:
+
+{
+    "statusCode": 409,
+    "message": "SKU already exists.",
+    "timestamp": "2026-12-23T04:58:58.5564846Z"
+}
+
+-----------------------------------------------------
+Test Case 10 – 409 Conflict
+
+HTTP Method: POST
+
+URL: http://localhost:5000/api/products
+
+Input:
+
+{
+  "name": "Another Laptop",
+  "category": "Electronics",
+  "price": 70000,
+  "sku": "LAP001"
+}
+
+Status Code: 409 Conflict
+
+Output:
+
+{
+  "message": "Product with this SKU already exists."
+}
+
+Result: PASS
+-----------------------------------------------------
+
+Test Case 11 – 500 Internal Server Error
+
+HTTP Method: post
+
+URL: http://localhost:5000/api/products
+
+Input:
+
+{
+  "name": "Laptop",
+  "category": "Electronics",
+  "price": 55000,
+  "sku": "LAP001"
+}
+
+
+Authorization: Bearer- admin-token
+
+Status Code: 500 Internal Server Error
+
+Output:
+
+{
+    "StatusCode": 500,
+    "Message": "An unexpected server error occurred.",
+    "Timestamp": "2026-12-23T04:29:15.5106514Z"
+}
+
+---------------------------------------------------
+
+
+
+
