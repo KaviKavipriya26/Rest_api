@@ -1,0 +1,37 @@
+[
+  {
+    "Id": 2,
+    "Name": "Dress",
+    "Category": "Clouth",
+    "Price": 7000,
+    "SKU": "clo001"
+  },
+  {
+    "Id": 3,
+    "Name": "HP Laptop",
+    "Category": "Electronics",
+    "Price": 60000,
+    "SKU": "hp001"
+  },
+  {
+    "Id": 4,
+    "Name": "watch",
+    "Category": "Electronics",
+    "Price": 55000,
+    "SKU": "watc001"
+  },
+  {
+    "Id": 5,
+    "Name": "keybord",
+    "Category": "Electronics",
+    "Price": 55000,
+    "SKU": "key001"
+  },
+  {
+    "Id": 6,
+    "Name": "Another Laptop",
+    "Category": "Electronics",
+    "Price": 70000,
+    "SKU": "LAP001"
+  }
+]
